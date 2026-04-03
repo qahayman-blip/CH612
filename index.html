@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Creative Urge · Unit 07 Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+        }
+
+        /* كحليه خلفية زرقاء داكنة أنيقة */
+        body {
+            background: linear-gradient(145deg, #2c5a7a 0%, #1a3f5c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        .quiz-container {
+            max-width: 900px;
+            width: 100%;
+            background: #ffffffef;
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 215, 120, 0.5);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* header بدرجات أرضية مع الحفاظ على التصميم */
+        .header {
+            background: linear-gradient(115deg, #1e3a5f 0%, #2b4f6e 40%, #bc5a2c 80%, #e67e22 100%);
+            padding: 18px 20px 20px 20px;
+            text-align: center;
+            border-bottom: 4px solid #ffbf69;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #fff6e0;
+            text-shadow: 2px 2px 0 #a03e1a;
+        }
+
+        /* ايقونات الهيدر اصغر وملونة احمر، اصفر، برتقالي، بنفسجي */
+        .header-icons {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 12px;
+        }
+
+        .header-icons i {
+            font-size: 1.45rem;   /* smaller icons */
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .header-icons .fa-feather-alt { color: #e63946; }      /* red */
+        .header-icons .fa-paintbrush { color: #f4d03f; }       /* yellow */
+        .header-icons .fa-palette { color: #f39c12; }          /* orange */
+        .header-icons .fa-quote-right { color: #b980f0; }      /* purple */
+
+        .header p {
+            color: #ffefcf;
+            font-weight: 500;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 60px;
+        }
+
+        .settings-bar {
+            background: #eef2f9;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 2px solid #f3bc6e;
+        }
+
+        .settings-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2c3e4e;
+        }
+
+        .settings-item i {
+            font-size: 1.3rem;
+            color: #c4450c;
+        }
+
+        .settings-item select, .toggle-switch {
+            background: white;
+            border: 1px solid #d98e3a;
+            border-radius: 60px;
+            padding: 6px 12px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+        }
+
+        .toggle-switch input {
+            accent-color: #e67e22;
+            width: 34px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #fcf9f0;
+            border-bottom: 2px solid #ffcf9a;
+        }
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 14px 0;
+            font-weight: 700;
+            color: #5f4c2b;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fff5e6;
+            border-bottom: 3px solid transparent;
+        }
+        .nav-tab i {
+            margin-right: 6px;
+        }
+        .nav-tab.active {
+            color: #c95a0f;
+            border-bottom: 3px solid #e67e22;
+            background: #fff9ef;
+        }
+
+        .content-panel {
+            background: #fefdf7;
+            padding: 22px 20px 30px;
+            min-height: 550px;
+        }
+
+        .question-counter {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #e0b074;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .difficulty-badge {
+            background: #f1dbc0;
+            padding: 5px 14px;
+            border-radius: 40px;
+            color: #a5581a;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .question-text {
+            background: #ffffff;
+            padding: 28px 20px;
+            border-radius: 32px;
+            box-shadow: 0 6px 0 #e0c8a8;
+            border: 1px solid #f2c98b;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e2f3a;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 24px 0 20px;
+        }
+
+        .option-btn {
+            background: #f2efe7;
+            border: 2px solid #e1b577;
+            color: #2c3e2f;
+            padding: 14px 6px;
+            border-radius: 60px;
+            font-weight: 600;
+            text-align: center;
+            transition: 0.08s linear;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #bfa06b;
+        }
+        .option-btn.selected {
+            background: #f3b268;
+            border-color: #d35400;
+            color: white;
+            box-shadow: 0 0 0 2px #f7bc6c;
+        }
+
+        .answer-box {
+            background: #fef3e0;
+            border-left: 10px solid #e67e22;
+            border-radius: 28px;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        .answer-box.correct {
+            border-left-color: #2ecc71;
+            background: #e6f7ec;
+        }
+        .answer-box.wrong {
+            border-left-color: #e74c3c;
+            background: #ffe7e5;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 28px;
+        }
+        .nav-btn {
+            background: #dfc9aa;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #3e2a1b;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 3px 0 #a98154;
+        }
+        .nav-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #a98154;}
+
+        .stats-card {
+            background: #fcf8f0;
+            border-radius: 32px;
+            padding: 28px;
+            border: 1px solid #e2bc84;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #efd5b5;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin: 35px 0 15px;
+        }
+        .social-link {
+            font-size: 2rem;
+            color: #b75f2a;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #a57748;
+        }
+        @media (max-width: 560px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .question-text { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="header">
+        <h1><i class="fas fa-feather-alt"></i> The Creative Urge <i class="fas fa-paintbrush"></i></h1>
+        <div class="header-icons">
+            <i class="fas fa-feather-alt"></i>
+            <i class="fas fa-paintbrush"></i>
+            <i class="fas fa-palette"></i>
+            <i class="fas fa-quote-right"></i>
+        </div>
+        <p>Unit 07 · Poetry, fashion adjectives, vague language, relative clauses & art critique</p>
+    </div>
+
+    <div class="settings-bar">
+        <div class="settings-item"><i class="fas fa-list-ol"></i><select id="questionCountSelect"><option value="20">20 questions</option><option value="40">40 questions</option><option value="60">60 questions</option><option value="80">80 questions</option><option value="100" selected>100 questions</option></select></div>
+        <div class="settings-item"><i class="fas fa-hourglass-half"></i><select id="timeLimitSelect"><option value="0">⏳ Unlimited</option><option value="30">30 min</option><option value="60" selected>60 min</option></select></div>
+        <div class="settings-item"><i class="fas fa-chart-line"></i><select id="difficultySelect"><option value="mixed" selected>🌓 Mixed (Easy/Med/Hard)</option><option value="easy">🟢 Easy</option><option value="hard">🔴 Hard</option></select></div>
+        <div class="settings-item"><i class="fas fa-bolt"></i><div class="toggle-switch"><span>Instant</span><input type="checkbox" id="instantAnswerToggle" checked><span>📘</span></div></div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam"><i class="fas fa-pen-alt"></i> Quiz</div>
+        <div class="nav-tab" id="tabStats"><i class="fas fa-chart-simple"></i> Statistics</div>
+        <div class="nav-tab" id="tabSettings"><i class="fas fa-sliders-h"></i> Settings</div>
+    </div>
+
+    <div class="content-panel" id="contentPanel">
+        <div id="examPanel"></div>
+        <div id="statsPanel" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- 100 UNIQUE QUESTIONS: THE CREATIVE URGE (Unit 07) ----------
+    // topics: vague language (sort of, thingy, stuff), fashion adjectives (flamboyant, pleated, cashmere, etc.)
+    // relative clauses (defining/non-defining, prepositional relative phrases, nominal relative clauses)
+    // poem analysis (Pretty Words by Elinor Wylie), metaphors, poetic devices, art vocabulary, film genres
+    const FULL_QUESTION_SET = (function() {
+        const qs = [];
+        function add(q) { qs.push(q); }
+
+        // 1-10: Vague language & fashion vocabulary
+        add({ text: "What does the vague expression 'thingy' refer to in the dialogue about clothes?", options: ["An object whose name you don't remember", "A type of fabric", "A colour", "A style of shoes"], answer: "An object whose name you don't remember", level: "easy", explanation: "'Thingy' replaces a forgotten or unknown noun." });
+        add({ text: "Which word from the lesson is a vague expression meaning 'approximately' or 'kind of'?", options: ["Sort of", "Exact", "Definitely", "Precisely"], answer: "Sort of", level: "easy", explanation: "'Sort of' is used for approximation." });
+        add({ text: "'Stuff like that' is an example of:", options: ["Vague language giving examples", "Formal register", "Precise measurement", "Poetic device"], answer: "Vague language giving examples", level: "medium", explanation: "Used to list things without being specific." });
+        add({ text: "Which adjective describes clothes that are very noticeable and brightly coloured?", options: ["Garish", "Subtle", "Elegant", "Plain"], answer: "Garish", level: "easy", explanation: "Garish = obtrusively bright." });
+        add({ text: "A 'pleated' skirt has:", options: ["Folds pressed into the fabric", "Spots", "Shiny surface", "No pattern"], answer: "Folds pressed into the fabric", level: "medium", explanation: "Pleats are folds." });
+        add({ text: "Which material is known for being soft, warm and often used for winter jumpers?", options: ["Cashmere", "Denim", "Linen", "Polyester"], answer: "Cashmere", level: "easy", explanation: "Cashmere is luxury wool from goats." });
+        add({ text: "If someone's outfit is 'flamboyant', it is:", options: ["Confident, showy and stylish", "Boring", "Very plain", "Old-fashioned"], answer: "Confident, showy and stylish", level: "easy", explanation: "Flamboyant = striking and extrovert." });
+        add({ text: "What colour is 'burgundy'?", options: ["Dark red", "Bright yellow", "Light blue", "Neon green"], answer: "Dark red", level: "easy", explanation: "Burgundy is a wine-red colour." });
+        add({ text: "Which vague phrase completes: 'She was wearing a ______ metallic belt around her waist.'", options: ["kind of", "exactly", "absolutely", "totally"], answer: "kind of", level: "medium", explanation: "'Kind of' approximates description." });
+        add({ text: "'I need to buy some shoes and stuff like that.' The phrase 'stuff like that' suggests:", options: ["Other similar items", "Only shoes", "Only one item", "Formal speech"], answer: "Other similar items", level: "easy", explanation: "Used to avoid listing everything." });
+
+        // 11-20: Relative clauses (defining / non-defining)
+        add({ text: "Which sentence contains a non-defining relative clause?", options: ["The painting, which was painted by Constable, hangs in London.", "The painting that hangs in London is by Constable.", "The lane which he travelled on is narrow.", "The artist who painted this is famous."], answer: "The painting, which was painted by Constable, hangs in London.", level: "medium", explanation: "Non-defining adds extra info between commas." });
+        add({ text: "In 'The Cornfield, which is one of Constable's most celebrated works, shows a lane.', the relative pronoun 'which' refers to:", options: ["The Cornfield", "The lane", "Constable", "Works"], answer: "The Cornfield", level: "easy", explanation: "Which refers to the painting." });
+        add({ text: "A defining relative clause gives ______ information about the noun.", options: ["essential", "extra", "unnecessary", "decorative"], answer: "essential", level: "easy", explanation: "Without it, the meaning is incomplete." });
+        add({ text: "Which relative pronoun can replace 'which' in a defining relative clause?", options: ["That", "Who", "Whom", "Where"], answer: "That", level: "easy", explanation: "'That' works for things in defining clauses." });
+        add({ text: "In a non-defining relative clause, we ______ omit the relative pronoun.", options: ["cannot", "can", "sometimes", "always"], answer: "cannot", level: "medium", explanation: "The pronoun is necessary in non-defining clauses." });
+        add({ text: "Combine: 'The poet wrote beautiful words. She won the award.' using a relative clause.", options: ["The poet who wrote beautiful words won the award.", "The poet wrote beautiful words who won award.", "The poet which wrote words won award.", "The poet, wrote beautiful words, won award."], answer: "The poet who wrote beautiful words won the award.", level: "medium", explanation: "'Who' refers to the poet." });
+        add({ text: "What is the relative pronoun in: 'The dress that she designed is on display.'?", options: ["that", "she", "designed", "display"], answer: "that", level: "easy", explanation: "'That' introduces the relative clause." });
+        add({ text: "Which sentence has a reduced relative clause?", options: ["The girl sitting next to me is an artist.", "The girl who is sitting next to me is an artist.", "The girl that sits next to me is an artist.", "The girl, who sits, is artist."], answer: "The girl sitting next to me is an artist.", level: "hard", explanation: "Present participle replaces 'who is sitting'." });
+        add({ text: "The prepositional relative phrase 'many of whom' refers to:", options: ["People", "Things", "Places", "Times"], answer: "People", level: "medium", explanation: "'Whom' is used for people." });
+        add({ text: "Rewrite formally: 'This is the artist I told you about.' → 'This is the artist ______.'", options: ["about whom I told you", "who I told you", "that I told about", "which I told you"], answer: "about whom I told you", level: "hard", explanation: "Formal style places preposition before whom." });
+
+        // 21-30: Nominal relative clauses (whatever, wherever, whoever, whichever)
+        add({ text: "Complete: 'You can sit in ______ chair you like.'", options: ["whichever", "whatever", "wherever", "whoever"], answer: "whichever", level: "easy", explanation: "Whichever = any one from a limited set." });
+        add({ text: "______ did that should be proud of their creativity.", options: ["Whoever", "Whichever", "Whatever", "Wherever"], answer: "Whoever", level: "easy", explanation: "Whoever = the person who." });
+        add({ text: "Take ______ you need from the art supplies.", options: ["whatever", "whoever", "wherever", "whichever"], answer: "whatever", level: "medium", explanation: "Whatever = anything that." });
+        add({ text: "We will travel ______ the art exhibition takes us.", options: ["wherever", "whatever", "whoever", "whichever"], answer: "wherever", level: "easy", explanation: "Wherever = any place that." });
+        add({ text: "______ you decide to paint, I'll support your choice.", options: ["Whatever", "Whoever", "Whichever", "Wherever"], answer: "Whatever", level: "medium", explanation: "Whatever = no matter what." });
+        add({ text: "Nominal relative clauses function as a ______ within the sentence.", options: ["noun phrase", "verb phrase", "adjective", "adverb"], answer: "noun phrase", level: "hard", explanation: "They act as subject or object." });
+        add({ text: "______ arrives first gets the best modelling clay.", options: ["Whoever", "Whatever", "Whichever", "Wherever"], answer: "Whoever", level: "easy", explanation: "Whoever = any person who." });
+        add({ text: "She can wear ______ colour she feels expresses her mood.", options: ["whichever", "whatever", "wherever", "whoever"], answer: "whichever", level: "medium", explanation: "Whichever implies choice among options." });
+        add({ text: "Choose the correct nominal relative: 'I'll read ______ you recommend.'", options: ["whatever", "whoever", "whichever", "wherever"], answer: "whatever", level: "easy", explanation: "Whatever = anything that." });
+        add({ text: "'Whichever route you take' means:", options: ["Any route among possible ones", "No route", "Only one route", "Every route at once"], answer: "Any route among possible ones", level: "medium", explanation: "Indicates a free choice." });
+
+        // 31-40: Poetic devices & "Pretty Words" by Elinor Wylie
+        add({ text: "In Elinor Wylie's poem, she says she makes 'pets' of words. This is an example of:", options: ["Personification", "Simile", "Alliteration", "Onomatopoeia"], answer: "Personification", level: "medium", explanation: "Giving human qualities (pets) to words." });
+        add({ text: "Which line from the poem contains a simile?", options: ["'like a dappled, deep-eyed deer'", "'Which circle slowly with a silken swish'", "'I play with them'", "'Pretty words'"], answer: "'like a dappled, deep-eyed deer'", level: "easy", explanation: "Simile uses 'like' or 'as'." });
+        add({ text: "'Sibilance' refers to the repetition of which sound?", options: ["'s', 'sh' or soft 'c'", "'p' or 'b'", "'k' or 'g'", "'m' or 'n'"], answer: "'s', 'sh' or soft 'c'", level: "hard", explanation: "Sibilance creates a hissing effect." });
+        add({ text: "The phrase 'silken swish' contains both sibilance and:", options: ["Onomatopoeia", "Hyperbole", "Metaphor", "Irony"], answer: "Onomatopoeia", level: "medium", explanation: "'Swish' imitates the sound." });
+        add({ text: "What is the tone of the poem 'Pretty Words'?", options: ["Playful and proud of word mastery", "Sad and regretful", "Angry", "Nostalgic"], answer: "Playful and proud of word mastery", level: "easy", explanation: "The poet enjoys controlling words." });
+        add({ text: "Which metaphor describes words that are 'dappled' and 'deep-eyed'?", options: ["Deer", "Birds", "Flowers", "Stones"], answer: "Deer", level: "medium", explanation: "She compares words to graceful deer." });
+        add({ text: "'The most loved words have i/e vowel sounds and repeat consonants like f, k or v.' This is an example of:", options: ["Sound symbolism", "Alliteration only", "Hyperbole", "Understatement"], answer: "Sound symbolism", level: "hard", explanation: "Certain sounds evoke positive feelings." });
+        add({ text: "The word 'kerfuffle' is often loved because it sounds:", options: ["Funny and energetic", "Sad", "Boring", "Quiet"], answer: "Funny and energetic", level: "easy", explanation: "Sound mimics the meaning (noise/confusion)." });
+        add({ text: "Which poetic device is used in 'which circle slowly with a silken swish'?", options: ["Alliteration and sibilance", "Personification only", "Simile", "Hyperbole"], answer: "Alliteration and sibilance", level: "medium", explanation: "Repetition of 's' and 'sw' sounds." });
+        add({ text: "Elinor Wylie's attitude toward words is best described as:", options: ["Loving and playful ownership", "Indifferent", "Hateful", "Fearful"], answer: "Loving and playful ownership", level: "easy", explanation: "She says 'I play with them' and makes pets of them." });
+
+        // 41-50: Adjectives to describe art, film genres
+        add({ text: "If an artwork is 'jaw-dropping', it is:", options: ["Amazing and surprising", "Boring", "Overrated", "Tiny"], answer: "Amazing and surprising", level: "easy", explanation: "So impressive it leaves you speechless." });
+        add({ text: "Which adjective means 'too ordinary, not special'?", options: ["Mediocre", "Appealing", "Soothing", "Avant-garde"], answer: "Mediocre", level: "easy", explanation: "Mediocre = average, poor quality." });
+        add({ text: "A 'tongue-in-cheek' comment is:", options: ["Humorous, not serious", "Very serious", "Angry", "Formal"], answer: "Humorous, not serious", level: "medium", explanation: "Ironic or sarcastic in a light way." });
+        add({ text: "'Avant-garde' art is:", options: ["Experimental and ahead of its time", "Traditional", "Cheap", "Mass-produced"], answer: "Experimental and ahead of its time", level: "medium", explanation: "Pushes boundaries." });
+        add({ text: "Which film genre typically features singing and dancing as part of the story?", options: ["Musical", "Action", "Mystery", "Post-apocalyptic"], answer: "Musical", level: "easy", explanation: "Songs advance the plot." });
+        add({ text: "A 'biopic' is a film that:", options: ["Tells the life story of a real person", "Is about aliens", "Has no dialogue", "Is animated"], answer: "Tells the life story of a real person", level: "easy", explanation: "Biographical picture." });
+        add({ text: "Which genre involves a court of law and legal arguments?", options: ["Courtroom drama", "Disaster movie", "Western", "Romance"], answer: "Courtroom drama", level: "easy", explanation: "Focuses on trials." });
+        add({ text: "A film that is 'overrated' is:", options: ["Considered better than it actually is", "Very good", "Too long", "Forgotten"], answer: "Considered better than it actually is", level: "easy", explanation: "Excessive praise." });
+        add({ text: "'Post-apocalyptic' films usually depict:", options: ["World after a catastrophe", "Historical events", "Romance in Paris", "High school"], answer: "World after a catastrophe", level: "easy", explanation: "Dystopian future." });
+        add({ text: "Which adjective describes art that is 'appealing'?", options: ["Attractive and interesting", "Ugly", "Boring", "Scary"], answer: "Attractive and interesting", level: "easy", explanation: "Appealing draws you in." });
+
+        // 51-60: More relative clause transformations & prepositional relatives
+        add({ text: "Combine using prepositional relative: 'The artist has many fans. Some of them attended the gallery opening.'", options: ["The artist, many of whose fans attended the opening.", "The artist which fans attended.", "The artist attended fans.", "The artist, that fans attended."], answer: "The artist, many of whose fans attended the opening.", level: "hard", explanation: "Possessive relative 'whose'." });
+        add({ text: "Which is correct? 'Mohanna Durra, ______ was born in Amman, is a pioneer.'", options: ["who", "which", "what", "where"], answer: "who", level: "easy", explanation: "Who for people." });
+        add({ text: "In 'The Academy of Fine Arts in Rome, where he studied, is famous.', 'where' refers to:", options: ["a place", "a time", "a reason", "a person"], answer: "a place", level: "easy", explanation: "Where = in which." });
+        add({ text: "Change to formal: 'This is the painter that I spoke with.' → 'This is the painter ______.'", options: ["with whom I spoke", "who I spoke", "that I spoke with", "whom I spoke"], answer: "with whom I spoke", level: "hard", explanation: "Preposition before whom is formal." });
+        add({ text: "Identify the reduced clause: 'The lane known as Fen Lane was painted often.'", options: ["known as Fen Lane", "the lane", "was painted", "often"], answer: "known as Fen Lane", level: "medium", explanation: "Past participle reduces 'which was known'." });
+        add({ text: "In nominal relative clauses, 'whatever' can be replaced by:", options: ["anything that", "someone who", "somewhere that", "any time that"], answer: "anything that", level: "medium", explanation: "Whatever = the thing(s) that." });
+        add({ text: "Which relative phrase completes: 'Constable painted many landscapes, ______ are on display in London.'", options: ["some of which", "some of whom", "some where", "some who"], answer: "some of which", level: "medium", explanation: "Which for things (landscapes)." });
+        add({ text: "Combine with non-defining clause: 'Constable married Maria Bicknell. He had known her since childhood.'", options: ["Constable married Maria Bicknell, whom he had known since childhood.", "Constable married Maria Bicknell that he knew.", "Constable married Maria who knew since childhood.", "Constable married Maria Bicknell which he knew."], answer: "Constable married Maria Bicknell, whom he had known since childhood.", level: "medium", explanation: "Non-defining with 'whom'." });
+        add({ text: "The phrase 'the reason why' in relative clauses is used for:", options: ["explaining a cause", "describing a place", "talking about time", "identifying a person"], answer: "explaining a cause", level: "easy", explanation: "Why refers to reason." });
+        add({ text: "Rewrite: 'Anywhere you go, you'll find inspiration.' using a nominal relative clause.", options: ["Wherever you go, you'll find inspiration.", "Whoever goes, you'll find.", "Whatever you go, inspiration.", "Whichever you go, inspiration."], answer: "Wherever you go, you'll find inspiration.", level: "medium", explanation: "Wherever = any place that." });
+
+        // 61-70: film descriptions & art critique phrases
+        add({ text: "What does 'it had me captivated from the very start' express?", options: ["Strong engagement", "Boredom", "Confusion", "Anger"], answer: "Strong engagement", level: "easy", explanation: "Captivated = held attention completely." });
+        add({ text: "The phrase 'it wasn't on a par with his earlier films' means:", options: ["It wasn't as good as", "It was better", "It was the same", "It was longer"], answer: "It wasn't as good as", level: "medium", explanation: "On a par = equal level." });
+        add({ text: "Which phrase summarizes a basic plotline that is unoriginal but well-told?", options: ["It tells the superficially mundane story of...", "The film kicks off with...", "It's no great surprise...", "An exciting element is introduced."], answer: "It tells the superficially mundane story of...", level: "hard", explanation: "Mundane = ordinary." });
+        add({ text: "When a reviewer says 'my expectations were low, and they were met', the tone is:", options: ["Sarcastic/dismissive", "Enthusiastic", "Neutral", "Inspiring"], answer: "Sarcastic/dismissive", level: "medium", explanation: "Implies film was also poor." });
+        add({ text: "'Our heroine finds herself on a journey' is typical for which genre?", options: ["Adventure/quest", "Horror", "Documentary", "Rom-com"], answer: "Adventure/quest", level: "easy", explanation: "Heroine suggests protagonist in adventure." });
+        add({ text: "Which adjective best describes a performance that is 'gimmicky'?", options: ["Trick-based to attract attention", "Authentic", "Moving", "Subtle"], answer: "Trick-based to attract attention", level: "easy", explanation: "Gimmicky = shallow attention-seeking." });
+        add({ text: "Art that is 'soothing' makes you feel:", options: ["Calmer", "Excited", "Angry", "Curious"], answer: "Calmer", level: "easy", explanation: "Reduces stress." });
+        add({ text: "If a film has a 'parallel plot', it means:", options: ["Two storylines develop at the same time", "One plot only", "The plot is confusing", "No plot"], answer: "Two storylines develop at the same time", level: "medium", explanation: "Parallel = simultaneous." });
+        add({ text: "'The buck stops with you' in film directing means:", options: ["You take ultimate responsibility", "You quit", "You share blame", "You ignore problems"], answer: "You take ultimate responsibility", level: "hard", explanation: "Idiom for final accountability." });
+        add({ text: "Which phrase hedges criticism in a letter to the editor?", options: ["Somewhat oversimplistic", "Absolutely wrong", "Completely false", "Totally mistaken"], answer: "Somewhat oversimplistic", level: "medium", explanation: "Hedging = softening criticism." });
+
+        // 71-80: letter to the editor & art arguments
+        add({ text: "In a formal letter, 'I would take issue with the notion that...' expresses:", options: ["Polite disagreement", "Strong agreement", "Neutrality", "Surprise"], answer: "Polite disagreement", level: "easy", explanation: "Take issue = disagree." });
+        add({ text: "Which sentence uses hedging?", options: ["It is perhaps somewhat oversimplistic.", "This is definitely wrong.", "It is entirely false.", "They are absolutely mistaken."], answer: "It is perhaps somewhat oversimplistic.", level: "easy", explanation: "Perhaps, somewhat soften the claim." });
+        add({ text: "The phrase 'were we to take this approach' is an example of:", options: ["Conditional structure for hedging", "Past simple", "Imperative", "Exclamation"], answer: "Conditional structure for hedging", level: "hard", explanation: "Hypothetical softening." });
+        add({ text: "What does 'on the contrary' signal?", options: ["Opposing viewpoint", "Addition", "Example", "Conclusion"], answer: "Opposing viewpoint", level: "easy", explanation: "Introduces counter-argument." });
+        add({ text: "In art criticism, 'it's no great surprise that this...' suggests:", options: ["Predictable outcome", "Unexpected twist", "Genius", "Mystery"], answer: "Predictable outcome", level: "medium", explanation: "Implies lack of originality." });
+        add({ text: "Which word is formal for 'but' in a letter to the editor?", options: ["However", "And", "So", "Because"], answer: "However", level: "easy", explanation: "Contrast marker." });
+        add({ text: "'I feel strongly that the article could have done more...' is an example of:", options: ["Polite but firm criticism", "Enthusiastic praise", "Neutral description", "Anger"], answer: "Polite but firm criticism", level: "medium", explanation: "Modal 'could' softens." });
+        add({ text: "In hedging, the modal 'might' expresses:", options: ["Possibility / less certainty", "Certainty", "Obligation", "Prohibition"], answer: "Possibility / less certainty", level: "easy", explanation: "Might reduces assertiveness." });
+        add({ text: "The phrase 'it would be difficult to argue that...' is used to:", options: ["Introduce a strong point indirectly", "Agree completely", "Ask a question", "End the letter"], answer: "Introduce a strong point indirectly", level: "hard", explanation: "Understated persuasion." });
+        add({ text: "Which opening salutation is appropriate for a formal letter to the editor?", options: ["Dear Editor,", "Hey there,", "To whom it may concern (generic)", "Hi Editor,"], answer: "Dear Editor,", level: "easy", explanation: "Standard formal greeting." });
+
+        // 81-90: Mixed grammar and vocabulary from creative urge
+        add({ text: "The vague word for an uncountable collection of things is:", options: ["stuff", "thingy", "whatsisname", "ish"], answer: "stuff", level: "easy", explanation: "Stuff = unspecified items." });
+        add({ text: "Which adjective describes fabric with a soft, short, flattened pile?", options: ["Velvety", "Corduroy", "Neon", "Plaid"], answer: "Velvety", level: "medium", explanation: "Velvet-like texture." });
+        add({ text: "A 'wide-leg' trouser style means:", options: ["Loose from thigh to hem", "Tight at ankle", "Short length", "Bright colour"], answer: "Loose from thigh to hem", level: "easy", explanation: "Opposite of skinny." });
+        add({ text: "Which pattern consists of crossed horizontal and vertical bands?", options: ["Plaid", "Polka dot", "Striped", "Floral"], answer: "Plaid", level: "easy", explanation: "Plaid = tartan-like pattern." });
+        add({ text: "In nominal relative clauses, 'whoever' functions as:", options: ["Subject/object meaning any person", "Place", "Thing", "Time"], answer: "Subject/object meaning any person", level: "medium", explanation: "Whoever = the person who." });
+        add({ text: "Combine using 'where': 'The gallery. We saw modern art there.' → 'The gallery ______ we saw modern art.'", options: ["where", "which", "who", "when"], answer: "where", level: "easy", explanation: "Where = in which." });
+        add({ text: "Which poetic device repeats initial consonant sounds?", options: ["Alliteration", "Assonance", "Onomatopoeia", "Metaphor"], answer: "Alliteration", level: "easy", explanation: "E.g., 'silken swish'." });
+        add({ text: "The phrase 'to put on a brave face' relates to faking emotions. In Unit 7, the creative urge focuses on:", options: ["Artistic expression and originality", "Medicine", "Sports", "Engineering"], answer: "Artistic expression and originality", level: "easy", explanation: "Creative urge = drive to create art." });
+        add({ text: "Which idiom means 'to be very obvious or easily seen'?", options: ["Stick out like a sore thumb", "Beat around the bush", "Call it a day", "Bite the bullet"], answer: "Stick out like a sore thumb", level: "easy", explanation: "Metaphor for noticeable." });
+        add({ text: "In the context of fashion, 'clashing' colours:", options: ["Do not harmonize", "Match perfectly", "Are the same", "Are neutral"], answer: "Do not harmonize", level: "easy", explanation: "Clash = conflict visually." });
+
+        // 91-100: Final unit review
+        add({ text: "What is the main purpose of vague language in spoken English?", options: ["To avoid precision or fill gaps", "To be extremely exact", "To insult", "To write poetry"], answer: "To avoid precision or fill gaps", level: "easy", explanation: "Makes conversation natural." });
+        add({ text: "Which sentence contains a nominal relative clause?", options: ["Whoever painted this is a genius.", "The painting that he painted is great.", "The artist who painted this is famous.", "I like the frame which is gold."], answer: "Whoever painted this is a genius.", level: "hard", explanation: "Nominal clause acts as subject." });
+        add({ text: "Elinor Wylie compares words that are 'silken' and 'velvety' to:", options: ["Textures", "Animals", "People", "Buildings"], answer: "Textures", level: "medium", explanation: "Sensory appeal of words." });
+        add({ text: "If a film's plot is 'mundane', it is:", options: ["Ordinary and unexciting", "Thrilling", "Complex", "Historical"], answer: "Ordinary and unexciting", level: "easy", explanation: "Mundane = dull routine." });
+        add({ text: "Which relative pronoun is used for possession?", options: ["whose", "who", "which", "where"], answer: "whose", level: "easy", explanation: "Whose = belonging to whom." });
+        add({ text: "In the poem, the poet says 'I play with them' referring to words. This shows:", options: ["Sense of control and joy", "Fear of language", "Lack of creativity", "Confusion"], answer: "Sense of control and joy", level: "easy", explanation: "Playful mastery." });
+        add({ text: "What does 'hedging' help you achieve in writing?", options: ["Politeness and caution", "Aggression", "Certainty", "Simplicity"], answer: "Politeness and caution", level: "medium", explanation: "Avoids overstatement." });
+        add({ text: "The phrase 'I take issue with some of the claims' is appropriate for:", options: ["Respectful disagreement", "Strong anger", "Compliment", "Question"], answer: "Respectful disagreement", level: "easy", explanation: "Polite critique." });
+        add({ text: "Which art adjective means 'reflecting light with a milky glow'?", options: ["Opalescent", "Gilded", "Dappled", "Luminous"], answer: "Opalescent", level: "hard", explanation: "Iridescent like an opal." });
+        add({ text: "Unit 7 'The creative urge' mainly celebrates:", options: ["Imagination, poetry and visual arts", "Mathematics", "Business", "Sports"], answer: "Imagination, poetry and visual arts", level: "easy", explanation: "Focus on creative expression." });
+
+        while(qs.length < 100) qs.push({ text: "Creative bonus: What is the central theme of 'Pretty Words'?", options: ["The joy of manipulating poetic language", "Sadness", "War", "Nature"], answer: "The joy of manipulating poetic language", level: "easy", explanation: "Playful mastery of words." });
+        return qs.slice(0,100);
+    })();
+
+    // App state (same as reference)
+    let activeQuestions = [...FULL_QUESTION_SET];
+    let userAnswers = new Array(activeQuestions.length).fill(null);
+    let currentIndex = 0;
+    let instantEnabled = true;
+    let examStartTime = Date.now();
+
+    const examPanelDiv = document.getElementById('examPanel');
+    const statsPanelDiv = document.getElementById('statsPanel');
+    const tabExam = document.getElementById('tabExam');
+    const tabStats = document.getElementById('tabStats');
+    const tabSettings = document.getElementById('tabSettings');
+    const qCountSelect = document.getElementById('questionCountSelect');
+    const difficultySelect = document.getElementById('difficultySelect');
+    const instantToggle = document.getElementById('instantAnswerToggle');
+
+    function filterQuestions() {
+        let diff = difficultySelect.value;
+        let filtered = [...FULL_QUESTION_SET];
+        if (diff === 'easy') filtered = filtered.filter(q => q.level === 'easy');
+        else if (diff === 'hard') filtered = filtered.filter(q => q.level === 'hard');
+        let maxCount = parseInt(qCountSelect.value, 10);
+        activeQuestions = filtered.slice(0, maxCount);
+        if (activeQuestions.length === 0) activeQuestions = filtered.slice(0,20);
+        userAnswers = new Array(activeQuestions.length).fill(null);
+        currentIndex = 0;
+        renderCurrentQuestion();
+        updateStatsDisplay();
+    }
+
+    function renderCurrentQuestion() {
+        if (!activeQuestions.length) return;
+        const q = activeQuestions[currentIndex];
+        const selected = userAnswers[currentIndex];
+        let html = `<div class="question-counter"><span>Question ${currentIndex+1} / ${activeQuestions.length}</span><span class="difficulty-badge"><i class="fas fa-chart-simple"></i> ${q.level.toUpperCase()}</span></div>`;
+        html += `<div class="question-text">${q.text}</div>`;
+        html += `<div class="options-grid">`;
+        q.options.forEach(opt => {
+            let cls = 'option-btn';
+            if (selected === opt) cls += ' selected';
+            html += `<div class="${cls}" data-opt="${opt.replace(/"/g, '&quot;')}">${opt}</div>`;
+        });
+        html += `</div>`;
+        if (instantEnabled && selected) {
+            let isCorrect = (selected === q.answer);
+            html += `<div class="answer-box ${isCorrect ? 'correct' : 'wrong'}"><strong>${isCorrect ? '✓ Correct' : '✗ Wrong'}</strong><br>✔ Correct answer: ${q.answer}<br><span style="font-size:0.85rem;">📘 ${q.explanation}</span></div>`;
+        } else if (selected && !instantEnabled) {
+            html += `<div class="answer-box"><i class="fas fa-info-circle"></i> Answer saved. Enable instant feedback to see explanation.</div>`;
+        }
+        html += `<div class="nav-buttons"><button class="nav-btn" id="prevBtn" ${currentIndex===0?'disabled':''}><i class="fas fa-arrow-left"></i> Previous</button><button class="nav-btn" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button></div>`;
+        examPanelDiv.innerHTML = html;
+        attachOptionEvents();
+        document.getElementById('prevBtn')?.addEventListener('click', () => { if(currentIndex>0){currentIndex--; renderCurrentQuestion();}});
+        document.getElementById('nextBtn')?.addEventListener('click', () => { if(currentIndex<activeQuestions.length-1){currentIndex++; renderCurrentQuestion();}});
+    }
+
+    function attachOptionEvents() {
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.removeEventListener('click', handleOptionClick);
+            btn.addEventListener('click', handleOptionClick);
+        });
+    }
+    function handleOptionClick(e) {
+        const opt = e.currentTarget.dataset.opt;
+        userAnswers[currentIndex] = opt;
+        renderCurrentQuestion();
+        updateStatsDisplay();
+    }
+    function updateStatsDisplay() {
+        let totalAnswered = userAnswers.filter(a=>a!==null).length;
+        let correct = userAnswers.filter((ans,i)=> ans === activeQuestions[i]?.answer).length;
+        let wrong = totalAnswered - correct;
+        let percent = totalAnswered ? ((correct/totalAnswered)*100).toFixed(1) : 0;
+        let elapsed = Math.floor((Date.now() - examStartTime)/60000);
+        statsPanelDiv.innerHTML = `<div class="stats-card"><div class="stat-row"><span><i class="fas fa-check-circle"></i> Correct</span><span class="stat-value">${correct}</span></div><div class="stat-row"><span><i class="fas fa-times-circle"></i> Wrong</span><span class="stat-value">${wrong}</span></div><div class="stat-row"><span><i class="fas fa-percent"></i> Accuracy</span><span class="stat-value">${percent}%</span></div><div class="stat-row"><span><i class="fas fa-clock"></i> Time used</span><span class="stat-value">${elapsed} min</span></div></div><div class="social-links"><a href="#" class="social-link"><i class="fab fa-facebook"></i></a><a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a><a href="#" class="social-link"><i class="fab fa-telegram"></i></a></div><div class="footer-note">The Creative Urge · Poetry · Art critique · Relative clauses</div>`;
+    }
+
+    function switchTab(tab) {
+        if(tab === 'exam') { examPanelDiv.style.display='block'; statsPanelDiv.style.display='none'; tabExam.classList.add('active'); tabStats.classList.remove('active'); tabSettings.classList.remove('active'); renderCurrentQuestion(); }
+        else if(tab === 'stats') { examPanelDiv.style.display='none'; statsPanelDiv.style.display='block'; updateStatsDisplay(); tabExam.classList.remove('active'); tabStats.classList.add('active'); tabSettings.classList.remove('active'); }
+        else { examPanelDiv.style.display='block'; statsPanelDiv.style.display='none'; tabExam.classList.remove('active'); tabStats.classList.remove('active'); tabSettings.classList.add('active'); alert('Use dropdowns above to change number of questions, difficulty or instant answer.'); }
+    }
+
+    instantToggle.addEventListener('change', e=>{ instantEnabled=e.target.checked; renderCurrentQuestion(); });
+    qCountSelect.addEventListener('change', ()=>{ filterQuestions(); });
+    difficultySelect.addEventListener('change', ()=>{ filterQuestions(); });
+    tabExam.addEventListener('click',()=>switchTab('exam'));
+    tabStats.addEventListener('click',()=>switchTab('stats'));
+    tabSettings.addEventListener('click',()=>switchTab('settings'));
+    
+    filterQuestions();
+    updateStatsDisplay();
+</script>
+</body>
+</html>
